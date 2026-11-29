@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import {
   FaTwitter,
   FaFacebook,
@@ -20,13 +21,15 @@ export default function Footer({ data = {}, links = {} }) {
     { icon: <FaYoutube />, href: links?.youtube, cls: "footer-social-yt" },
   ].filter((s) => s.href);
 
+  // Note: "/#section" use kora hoyeche jate privacy-policy page theke click korleও home er section e jay
   const quickLinks = [
-    { label: "Home", href: "#home" },
-    { label: "About Us", href: "#about" },
-    { label: "Products", href: "#products" },
-    { label: "Gallery", href: "#gallery" },
-    { label: "Services", href: "#services" },
-    { label: "Contact", href: "#contact" },
+    { label: "Home", href: "/#home" },
+    { label: "About Us", href: "/#about" },
+    { label: "Products", href: "/#products" },
+    { label: "Gallery", href: "/#gallery" },
+    { label: "Services", href: "/#services" },
+    { label: "Contact", href: "/#contact" },
+    { label: "Privacy Policy", href: "/privacy-policy" },
   ];
 
   return (
@@ -82,31 +85,31 @@ export default function Footer({ data = {}, links = {} }) {
         }
 
         /* ── Social icons ── */
-.footer-social-link {
-  width: 36px; height: 36px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #fff;
-  font-size: 14px;
-  text-decoration: none;
-  transition: all 0.25s ease;
-  flex-shrink: 0;
-  box-shadow: 0 2px 8px rgba(30,80,200,0.08);
-}
-.footer-social-link:hover {
-  transform: translateY(-3px);
-  filter: brightness(1.1);
-  box-shadow: 0 6px 16px rgba(0,0,0,0.15);
-}
+        .footer-social-link {
+          width: 36px; height: 36px;
+          border-radius: 50%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          color: #fff;
+          font-size: 14px;
+          text-decoration: none;
+          transition: all 0.25s ease;
+          flex-shrink: 0;
+          box-shadow: 0 2px 8px rgba(30,80,200,0.08);
+        }
+        .footer-social-link:hover {
+          transform: translateY(-3px);
+          filter: brightness(1.1);
+          box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+        }
 
-.footer-social-fb { background: #1877f2; }
-.footer-social-tw { background: #1da1f2; }
-.footer-social-ig { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
-.footer-social-li { background: #0a66c2; }
-.footer-social-yt { background: #ff0000; }
-.footer-social-wa { background: #25d366; }
+        .footer-social-fb { background: #1877f2; }
+        .footer-social-tw { background: #1da1f2; }
+        .footer-social-ig { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+        .footer-social-li { background: #0a66c2; }
+        .footer-social-yt { background: #ff0000; }
+        .footer-social-wa { background: #25d366; }
 
         /* ── Quick links ── */
         .footer-nav-link {
@@ -158,6 +161,13 @@ export default function Footer({ data = {}, links = {} }) {
           justify-content: center;
           flex-shrink: 0;
           box-shadow: 0 2px 6px rgba(30,80,200,0.08);
+          cursor: pointer;
+          text-decoration: none;
+          transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .footer-icon-box:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 4px 12px rgba(0,0,0,0.12);
         }
 
         /* ── Contact links ── */
@@ -209,15 +219,19 @@ export default function Footer({ data = {}, links = {} }) {
           transition: color 0.2s;
         }
         .footer-bottom a:hover { color: #f97316; }
-        .footer-icon-box {
-  cursor: pointer;
-  text-decoration: none;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-.footer-icon-box:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
-}
+
+        /* ── Bottom links (Privacy Policy) ── */
+        .footer-bottom-links {
+          display: flex;
+          align-items: center;
+          gap: 14px;
+          flex-wrap: wrap;
+        }
+        .footer-bottom-links .footer-divider {
+          width: 1px;
+          height: 14px;
+          background: #cbd5e1;
+        }
       `}</style>
 
       <footer className="footer-root">
@@ -272,7 +286,7 @@ export default function Footer({ data = {}, links = {} }) {
               <ul style={{ listStyle: "none", padding: 0, margin: 0 }}>
                 {quickLinks.map(({ label, href }) => (
                   <li key={label} style={{ marginBottom: "12px" }}>
-                    <a href={href} className="footer-nav-link">
+                    <Link href={href} className="footer-nav-link">
                       <span className="footer-nav-arrow">
                         <svg
                           width="8"
@@ -288,7 +302,7 @@ export default function Footer({ data = {}, links = {} }) {
                         </svg>
                       </span>
                       {label}
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -428,16 +442,23 @@ export default function Footer({ data = {}, links = {} }) {
               <span className="footer-bottom-name">{data?.name}</span>. All
               Rights Reserved.
             </p>
-            <p>
-              Designed and developed by{" "}
-              <a
-                href="https://amptechnology.in"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                AmpTechnology
-              </a>
-            </p>
+
+            <div className="footer-bottom-links">
+              <Link href="/privacy-policy" style={{ fontSize: "13px" }}>
+                Privacy Policy
+              </Link>
+              <span className="footer-divider" />
+              <p>
+                Designed and developed by{" "}
+                <a
+                  href="https://amptechnology.in"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  AmpTechnology
+                </a>
+              </p>
+            </div>
           </div>
         </div>
       </footer>
