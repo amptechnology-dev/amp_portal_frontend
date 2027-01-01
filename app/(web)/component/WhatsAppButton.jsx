@@ -12,14 +12,14 @@ function normalizePhone(phone) {
   return FALLBACK_WHATSAPP;
 }
 
-export default function WhatsAppButton() {
-  const whatsapp = normalizePhone(process.env.NEXT_PUBLIC_WHATSAPP || FALLBACK_WHATSAPP);
-  const href = `https://wa.me/${whatsapp}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`;
+const whatsapp = normalizePhone(process.env.NEXT_PUBLIC_WHATSAPP || FALLBACK_WHATSAPP);
+export const WHATSAPP_HREF = `https://wa.me/${whatsapp}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`;
 
+export default function WhatsAppButton() {
   return (
     <a
       className={styles.float}
-      href={href}
+      href={WHATSAPP_HREF}
       target="_blank"
       rel="noreferrer"
       aria-label="Chat with AMP Technology on WhatsApp"

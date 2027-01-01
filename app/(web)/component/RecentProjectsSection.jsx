@@ -49,7 +49,7 @@ export default function RecentProjectsSection() {
   return (
     <section ref={sectionRef} className={`${styles.projects} ${isVisible ? styles.isVisible : ""}`} id="recent-projects" aria-labelledby="recent-projects-title">
       <header className={styles.projectsHeader}>
-        <span className={styles.projectsBadge}>Why Choose ClayAI</span>
+        <span className={styles.projectsBadge}>Why Choose AMP Technology</span>
         <h2 id="recent-projects-title">Our Recent Projects</h2>
         <p>A showcase of real-world solutions we've built — from e-commerce platforms to management systems — reflecting our commitment to secure, scalable, and user-friendly software.</p>
       </header>

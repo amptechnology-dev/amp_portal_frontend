@@ -1,142 +1,170 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
-import styles from "../styles/faq.module.css";
+import { useState } from "react";
 
 const questions = [
   [
-    "How do I install ClayAI?",
-    "Send us your requirement through the contact section and our team will guide you through the setup process.",
+    "What products and services does AMP Technology offer?",
+    "We provide customized software, mobile app and website development, billing and inventory systems, solar rooftop and solar light solutions, thermal POS printers, waste collection e-carts and 10-litre dustbins.",
   ],
   [
-    "Is VAT included in the prices?",
-    "Our team shares a clear quotation for every project, including applicable taxes and service details.",
+    "Where is your office located?",
+    "Our office is at Green Park, 33/A, Belghoria, Kolkata, West Bengal 700056.",
   ],
   [
-    "Can I add more users to a plan?",
-    "Yes. We can scale users, modules and access levels based on your business workflow.",
+    "What are your working hours?",
+    "We are open daily from 9:00 AM to 9:00 PM.",
   ],
   [
-    "Can I share my login with a colleague?",
-    "We recommend separate logins for better security, tracking and user-specific access control.",
+    "How can I contact support or request a quote?",
+    "Call or WhatsApp us at +91 8697972001, email amptechnologyoffice@gmail.com, or use the enquiry form in our contact section.",
   ],
   [
-    "Do I get an invoice for ClayAI?",
-    "Yes. AMP Technology provides proper billing documentation for confirmed services.",
+    "Do you offer ongoing support for your software?",
+    "Yes. You can contact our team directly for technical troubleshooting and maintenance of any software or product we develop.",
+  ],
+  [
+    "Are there job openings at AMP Technology?",
+    "We hire periodically for roles such as Field Sales Executive, open to freshers and experienced candidates who have passed Class 12. Contact us to check current openings.",
   ],
 ];
 
 export default function Faq() {
-  const [active, setActive] = useState(-1);
-  const sectionRef = useRef(null);
-  const [isVisible, setIsVisible] = useState(false);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.1, rootMargin: "0px 0px -50px 0px" }
-    );
-
-    if (sectionRef.current) observer.observe(sectionRef.current);
-    return () => observer.disconnect();
-  }, []);
-
-  const handlePointerMove = (event) => {
-    const bounds = event.currentTarget.getBoundingClientRect();
-    const x = (event.clientX - bounds.left) / bounds.width - 0.5;
-    const y = (event.clientY - bounds.top) / bounds.height - 0.5;
-    event.currentTarget.style.setProperty("--pointer-x", `${(x + 0.5) * 100}%`);
-    event.currentTarget.style.setProperty("--pointer-y", `${(y + 0.5) * 100}%`);
-    event.currentTarget.style.setProperty("--rotate-x", `${y * -5}deg`);
-    event.currentTarget.style.setProperty("--rotate-y", `${x * 5}deg`);
-  };
-
-  const resetPointer = (event) => {
-    event.currentTarget.style.setProperty("--pointer-x", "50%");
-    event.currentTarget.style.setProperty("--pointer-y", "50%");
-    event.currentTarget.style.setProperty("--rotate-x", "0deg");
-    event.currentTarget.style.setProperty("--rotate-y", "0deg");
-  };
+  const [active, setActive] = useState(0);
 
   return (
-    <section ref={sectionRef} className={`${styles.faqSection} ${isVisible ? styles.visible : ""}`} id="faq">
+    <section id="faq" className="amp-faq">
       <style>{`
-        .faqSection .faqIntro > *,
-        .faqSection .questions > .question {
-          opacity: 0;
+        .amp-faq {
+          padding: 80px 20px;
+          background: linear-gradient(135deg, #f0f4ff 0%, #fff7ed 100%);
         }
-        .faqSection.visible .faqIntro .badge {
-          animation: faq-heading-in 1s 0.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        .amp-faq-wrap {
+          max-width: 1120px;
+          margin: 0 auto;
+          display: grid;
+          grid-template-columns: 1fr 1.5fr;
+          gap: 48px;
+          align-items: start;
         }
-        .faqSection.visible .faqIntro h2 {
-          animation: faq-heading-in 1s 0.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        .amp-faq-badge {
+          display: inline-block;
+          padding: 6px 16px;
+          border: 1.5px solid #f97316;
+          border-radius: 100px;
+          color: #f97316;
+          font-size: 12px;
+          font-weight: 700;
+          letter-spacing: 3px;
         }
-        .faqSection.visible .faqIntro p {
-          animation: faq-heading-in 1s 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        .amp-faq h2 {
+          margin: 16px 0;
+          color: #1e3a8a;
+          font-size: clamp(28px, 4vw, 40px);
+          font-weight: 800;
+          line-height: 1.2;
         }
-        .faqSection.visible .questions .question:nth-child(1) {
-          animation: faq-question-in 0.8s 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        .amp-faq-intro p { color: #64748b; line-height: 1.7; }
+        .amp-faq-cta {
+          display: inline-block;
+          margin-top: 8px;
+          padding: 12px 22px;
+          border-radius: 8px;
+          background: #d66c00;
+          color: #fff;
+          font-weight: 700;
+          text-decoration: none;
         }
-        .faqSection.visible .questions .question:nth-child(2) {
-          animation: faq-question-in 0.8s 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        .amp-faq-cta:hover { background: #bd5d00; color: #fff; }
+        .amp-faq-list { display: grid; gap: 12px; }
+        .amp-faq-item {
+          overflow: hidden;
+          background: #fff;
+          border: 1.5px solid #e2e8f0;
+          border-radius: 14px;
+          transition: border-color 0.3s, box-shadow 0.3s;
         }
-        .faqSection.visible .questions .question:nth-child(3) {
-          animation: faq-question-in 0.8s 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        .amp-faq-item.open {
+          border-color: #f97316;
+          box-shadow: 0 10px 28px rgba(30, 80, 200, 0.10);
         }
-        .faqSection.visible .questions .question:nth-child(4) {
-          animation: faq-question-in 0.8s 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        .amp-faq-item button {
+          width: 100%;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 16px;
+          padding: 18px 20px;
+          border: 0;
+          background: none;
+          color: #1e3a8a;
+          font-size: 16px;
+          font-weight: 700;
+          text-align: left;
+          cursor: pointer;
         }
-        .faqSection.visible .questions .question:nth-child(5) {
-          animation: faq-question-in 0.8s 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        .amp-faq-icon {
+          flex-shrink: 0;
+          width: 30px;
+          height: 30px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          border-radius: 50%;
+          background: #eff6ff;
+          font-size: 20px;
+          transition: transform 0.3s, background 0.3s;
         }
-        @keyframes faq-heading-in {
-          from { opacity: 0; transform: translateY(20px); }
-          to { opacity: 1; transform: translateY(0); }
+        .open .amp-faq-icon { background: #f97316; color: #fff; transform: rotate(45deg); }
+        .amp-faq-answer {
+          display: grid;
+          grid-template-rows: 0fr;
+          visibility: hidden;
+          transition: grid-template-rows 0.3s, visibility 0.3s;
         }
-        @keyframes faq-question-in {
-          from { opacity: 0; }
-          to { opacity: 1; }
+        .open .amp-faq-answer { grid-template-rows: 1fr; visibility: visible; }
+        .amp-faq-answer > div { overflow: hidden; }
+        .amp-faq-answer p {
+          margin: 0;
+          padding: 0 20px 20px;
+          color: #64748b;
+          line-height: 1.7;
+          overflow-wrap: anywhere;
         }
-        @media (prefers-reduced-motion: reduce) {
-          .faqSection .faqIntro > *,
-          .faqSection .questions > .question {
-            animation: none !important;
-            opacity: 1 !important;
-            transform: none !important;
-          }
+        @media (max-width: 800px) {
+          .amp-faq { padding: 56px 16px; }
+          .amp-faq-wrap { grid-template-columns: 1fr; gap: 28px; }
         }
       `}</style>
-      <div className={styles.faqLayout}>
-        <div className={styles.faqIntro}>
-          <span className={styles.badge}>FAQs</span>
+
+      <div className="amp-faq-wrap">
+        <div className="amp-faq-intro">
+          <span className="amp-faq-badge">FAQs</span>
           <h2>Frequently Asked Questions</h2>
-          <p>
-            In the digital age, your voice on social media is your brand&apos;s
-            heartbeat.
-          </p>
+          <p>Everything you need to know about our products, services and support.</p>
+          <a
+            className="amp-faq-cta"
+            href="https://wa.me/918697972001"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Ask us on WhatsApp
+          </a>
         </div>
 
-        <div className={styles.questions}>
+        <div className="amp-faq-list">
           {questions.map(([question, answer], index) => (
-            <div
-              className={`${styles.question} ${active === index ? styles.open : ""}`}
-              key={question}
-              onPointerMove={handlePointerMove}
-              onPointerLeave={resetPointer}
-            >
+            <div key={question} className={`amp-faq-item ${active === index ? "open" : ""}`}>
               <button
                 type="button"
                 onClick={() => setActive(active === index ? -1 : index)}
                 aria-expanded={active === index}
               >
                 <span>{question}</span>
-                <b aria-hidden="true">{active === index ? "-" : "+"}</b>
+                <span className="amp-faq-icon" aria-hidden="true">+</span>
               </button>
-              {active === index && <p>{answer}</p>}
+              <div className="amp-faq-answer">
+                <div><p>{answer}</p></div>
+              </div>
             </div>
           ))}
         </div>

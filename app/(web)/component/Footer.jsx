@@ -174,8 +174,8 @@ export default function Footer() {
 
           <div className="footer-bottom">
             <p>
-              © {new Date().getFullYear()}{" "}
-              <span className="footer-bottom-name">AMP Technology</span>. All
+              © 2017 
+              <span className="footer-bottom-name"> AMP Technology</span>. All
               Rights Reserved.
             </p>
           </div>
