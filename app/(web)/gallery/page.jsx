@@ -1,8 +1,9 @@
 import Gallery from "../component/Gallery";
+import { fetchJsonSafe } from "@/app/lib/api";
 
 async function getData() {
   try {
-    let officeData = await fetch(`${process.env.BACKLINK}/public/officeData`, {
+    const officeData = await fetchJsonSafe(`${process.env.BACKLINK}/public/officeData`, {
       headers: {
         "x-api-key": process.env.API_KEY,
         "office-id": process.env.OFFICE,
@@ -11,24 +12,17 @@ async function getData() {
         revalidate: 3000,
       },
     });
-    officeData = await officeData.json();
-    const isActive = officeData.data?.enabled_services?.includes("gallery");
+    const isActive = officeData?.data?.enabled_services?.includes("gallery");
 
     if (!isActive) return;
 
-    const res = await fetch(`${process.env.BACKLINK}/public/gallery`, {
+    return fetchJsonSafe(`${process.env.BACKLINK}/public/gallery`, {
       headers: {
         "x-api-key": process.env.API_KEY,
         "office-id": process.env.OFFICE,
       },
       cache: "no-store",
     });
-
-    if (!res.ok) {
-      return console.error(`Failed to fetch gallery data: ${res.statusText}`);
-    }
-
-    return res.json();
   } catch (error) {
     console.error("Error:", error.message);
     return null;

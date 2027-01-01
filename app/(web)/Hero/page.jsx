@@ -1,23 +1,14 @@
 import HeroSection from "../component/Herosec";
+import { fetchJsonSafe } from "@/app/lib/api";
 
 async function getData() {
-  try {
-    let officeData = await fetch(`${process.env.BACKLINK}/public/officeData`, {
-      headers: {
-        "x-api-key": process.env.API_KEY,
-        "office-id": process.env.OFFICE,
-      },
-      cache: "no-store",
-    });
-    if (!officeData.ok) {
-      return console.error(`Failed to fetch office data: ${officeData.statusText}`);
-    }
-
-    return officeData.json();
-  } catch (error) {
-    console.error("Error:", error.message);
-    return null;
-  }
+  return fetchJsonSafe(`${process.env.BACKLINK}/public/officeData`, {
+    headers: {
+      "x-api-key": process.env.API_KEY,
+      "office-id": process.env.OFFICE,
+    },
+    cache: "no-store",
+  });
 }
 
 async function page() {

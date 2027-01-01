@@ -1,37 +1,32 @@
 import { FaWhatsapp } from "react-icons/fa";
 import styles from "../styles/floatButton.module.css";
 
-async function getData() {
-  try {
-    let officeData = await fetch(`${process.env.BACKLINK}/public/officeData`, {
-      headers: {
-        "x-api-key": process.env.API_KEY,
-        "office-id": process.env.OFFICE,
-      },
-      cache: "no-store",
-    });
-    if (!officeData.ok) {
-      return console.error(`Failed to fetch office data: ${res.statusText}`);
-    }
+const FALLBACK_WHATSAPP = "918697972001";
+const WHATSAPP_MESSAGE = "Hello AMP Technology, I would like to enquire about your services.";
 
-    return officeData.json();
-  } catch (error) {
-    console.error("Error:", error.message);
-    return null;
-  }
+function normalizePhone(phone) {
+  const digits = String(phone || "").replace(/\D/g, "");
+  if (digits.startsWith("91") && digits.length === 12) return digits;
+  if (digits.startsWith("0") && digits.length === 11) return `91${digits.slice(1)}`;
+  if (digits.length === 10) return `91${digits}`;
+  return FALLBACK_WHATSAPP;
 }
 
-export default async function WhatsAppButton() {
-  const data = await getData();
+export default function WhatsAppButton() {
+  const whatsapp = normalizePhone(process.env.NEXT_PUBLIC_WHATSAPP || FALLBACK_WHATSAPP);
+  const href = `https://wa.me/${whatsapp}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`;
+
   return (
-    <div>
-      <a
-        href={`https://api.whatsapp.com/send?phone=91${data?.data?.whatsapp}&text=Please%20contact`}
-        className={styles.float}
-        target="_blank"
-      >
-        <FaWhatsapp className={styles.myFloat} />
-      </a>
-    </div>
+    <a
+      className={styles.float}
+      href={href}
+      target="_blank"
+      rel="noreferrer"
+      aria-label="Chat with AMP Technology on WhatsApp"
+      title="Chat on WhatsApp"
+    >
+      <FaWhatsapp className={styles.myFloat} aria-hidden="true" />
+      <span className={styles.tooltip}>WhatsApp</span>
+    </a>
   );
 }

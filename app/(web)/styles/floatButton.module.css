@@ -1,25 +1,58 @@
 .float {
   position: fixed;
-  width: 55px;
-  height: 55px;
-  bottom: 20px;
-  right: 20px;
-  background-color: #25d365c5;
-  color: #fff;
-  border-radius: 50px;
-  text-align: center;
-  font-size: 30px;
-  box-shadow: 2px 2px 3px #999;
-  z-index: 100;
-}
-
-.myFloat {
-  margin-top: 6px;
+  right: 22px;
+  bottom: 22px;
+  z-index: 3000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: #25d366;
+  color: #ffffff;
+  box-shadow: 0 10px 28px rgba(37, 211, 102, 0.35), 0 3px 8px rgba(0, 0, 0, 0.16);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+  animation: whatsapp-pulse 2.4s ease-in-out infinite;
 }
 
 .float:hover {
-  background-color: #25d365;
-  color: #fff;
+  background: #1ebc57;
+  box-shadow: 0 14px 34px rgba(37, 211, 102, 0.45), 0 4px 10px rgba(0, 0, 0, 0.18);
+  transform: translateY(-4px) scale(1.05);
+  animation-play-state: paused;
+}
+
+.myFloat {
+  font-size: 31px;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.15));
+}
+
+.tooltip {
+  position: absolute;
+  right: calc(100% + 12px);
+  padding: 7px 11px;
+  border-radius: 7px;
+  background: #111827;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(6px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.float:hover .tooltip,
+.float:focus-visible .tooltip {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+@keyframes whatsapp-pulse {
+  0%, 100% { box-shadow: 0 10px 28px rgba(37, 211, 102, 0.35), 0 3px 8px rgba(0, 0, 0, 0.16); }
+  50% { box-shadow: 0 10px 34px rgba(37, 211, 102, 0.6), 0 3px 8px rgba(0, 0, 0, 0.16); }
 }
 
 .scrollTopBtn {

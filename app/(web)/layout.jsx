@@ -5,6 +5,8 @@ import Header from "./component/Header";
 import Footer from "./component/Footer";
 import WhatsAppButton from "./component/WhatsAppButton";
 import ScrollToTop from "./component/ScrollToTop";
+import FloatingMenu from "./component/FloatingMenu";
+import { fetchJsonSafe } from "../lib/api";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -35,48 +37,32 @@ export const metadata = {
 };
 
 async function getData() {
-  try {
-    let officeData = await fetch(`${process.env.BACKLINK}/public/officeData`, {
-      headers: {
-        "x-api-key": process.env.API_KEY,
-        "office-id": process.env.OFFICE,
-      },
-      next: {
-        revalidate: 60,
-      },
-    });
-    if (!officeData.ok) {
-      return console.error(`Failed to fetch office data: ${res.statusText}`);
-    }
-
-    return officeData.json();
-  } catch (error) {
-    console.error("Error:", error.message);
-    return null;
-  }
+  return fetchJsonSafe(`${process.env.BACKLINK}/public/officeData`, {
+    headers: {
+      "x-api-key": process.env.API_KEY,
+      "office-id": process.env.OFFICE,
+    },
+    next: {
+      revalidate: 60,
+    },
+  });
 }
 
 async function getLinks() {
-  try {
-    let links = await fetch(`${process.env.BACKLINK}/public/social`, {
-      headers: {
-        "x-api-key": process.env.API_KEY,
-        "office-id": process.env.OFFICE,
-      },
-      cache: "no-store",
-    });
-
-    return await links.json();
-  } catch (error) {
-    return null;
-  }
+  return fetchJsonSafe(`${process.env.BACKLINK}/public/social`, {
+    headers: {
+      "x-api-key": process.env.API_KEY,
+      "office-id": process.env.OFFICE,
+    },
+    cache: "no-store",
+  });
 }
 
 export default async function RootLayout({ children }) {
   let data = await getData();
   const officeData = data?.data;
   let getSocial = await getLinks();
-  const socialData = getSocial?.data[0];
+  const socialData = getSocial?.data?.[0];
 
   return (
     <html lang="en">
@@ -84,6 +70,7 @@ export default async function RootLayout({ children }) {
         <Header data={officeData} links={socialData} />
         <WhatsAppButton />
         <ScrollToTop />
+        <FloatingMenu />
         {children}
         <Footer data={officeData} links={socialData} />
       </body>

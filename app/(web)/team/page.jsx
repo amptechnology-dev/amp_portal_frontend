@@ -1,33 +1,27 @@
 import Image from "next/image";
 import styles from "../styles/TeamSection.module.css";
+import { fetchJsonSafe } from "@/app/lib/api";
 
 async function getData() {
   try {
-    let officeData = await fetch(`${process.env.BACKLINK}/public/officeData`, {
+    const officeData = await fetchJsonSafe(`${process.env.BACKLINK}/public/officeData`, {
       headers: {
         "x-api-key": process.env.API_KEY,
         "office-id": process.env.OFFICE,
       },
       cache: "no-store",
     });
-    officeData = await officeData.json();
-    const isActive = officeData.data?.enabled_services?.includes("staff");
+    const isActive = officeData?.data?.enabled_services?.includes("staff");
 
     if (!isActive) return;
 
-    const res = await fetch(`${process.env.BACKLINK}/public/staff`, {
+    return fetchJsonSafe(`${process.env.BACKLINK}/public/staff`, {
       headers: {
         "x-api-key": process.env.API_KEY,
         "office-id": process.env.OFFICE,
       },
       cache: "no-store",
     });
-
-    if (!res.ok) {
-      return console.error(`Failed to fetch staff data: ${res.statusText}`);
-    }
-
-    return res.json();
   } catch (error) {
     console.error("Error:", error.message);
     return null;

@@ -1,0 +1,146 @@
+.projects {
+	min-height: 100vh;
+	overflow: hidden;
+	padding: 52px 28px 74px;
+	background: linear-gradient(180deg, #ffffff 0%, #fffaf4 38%, #ffd2a3 100%);
+	color: #111111;
+	font-family: "Open Sans", sans-serif;
+}
+
+.projectsHeader { max-width: 760px; margin: 0 auto 44px; text-align: center; }
+.projectsBadge {
+	display: inline-flex;
+	padding: 5px 12px;
+	border-radius: 20px;
+	background: #ed8a0b;
+	color: #ffffff;
+	font-size: 14px;
+	font-weight: 700;
+}
+.projectsHeader h2 { margin: 16px 0 12px; font-size: 42px; line-height: 1.1; }
+.projectsHeader p { max-width: 680px; margin: 0 auto; color: #8a8580; font-size: 16px; line-height: 1.65; }
+
+.projectGrid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 16px;
+	max-width: 1076px;
+	margin: 0 auto;
+}
+.projectColumn { display: flex; flex-direction: column; gap: 16px; }
+.projectCard {
+	position: relative;
+	height: 236px;
+	overflow: hidden;
+	padding: 40px;
+	border-radius: 10px;
+	box-shadow: 0 12px 22px rgba(62, 50, 44, 0.1);
+	opacity: 0;
+	transform: translateY(26px) scale(0.98);
+	transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.projects.isVisible .projectCard {
+	animation: project-card-in 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.projectCard:hover {
+	transform: translateY(-6px);
+	box-shadow: 0 18px 30px rgba(62, 50, 44, 0.18);
+}
+
+.projects.isVisible .projectColumn:first-child .projectCard:first-child { animation-delay: 0.2s; }
+.projects.isVisible .projectColumn:last-child .projectCard:first-child { animation-delay: 0.4s; }
+.projects.isVisible .projectColumn:first-child .projectCard:last-child { animation-delay: 0.6s; }
+.projects.isVisible .projectColumn:last-child .projectCard:last-child { animation-delay: 0.8s; }
+.projectCard.light {
+	height: 236px;
+	background:
+		radial-gradient(ellipse 72% 95% at 50% -8%, rgba(91, 113, 148, 0.7) 0%, rgba(169, 200, 241, 0.35) 48%, transparent 78%),
+		linear-gradient(145deg, #a9c8f1 0%, #bad3f5 100%);
+	color: #111111;
+}
+.projectCard.dark {
+	height: 658px;
+	background:
+		radial-gradient(ellipse 75% 42% at 50% 0%, rgba(216, 213, 209, 0.88) 0%, rgba(71, 91, 119, 0.72) 34%, rgba(25, 56, 95, 0.2) 65%, transparent 82%),
+		linear-gradient(155deg, #19385f 0%, #061f4b 100%);
+	color: #ffffff;
+}
+.featureIcon { width: 42px; height: 42px; margin-bottom: 22px; object-fit: contain; }
+.projectCard h3 { position: relative; z-index: 1; margin: 0 0 14px; font-size: 21px; line-height: 1.15; }
+.projectCard p { position: relative; z-index: 1; max-width: 380px; margin: 0; color: inherit; font-size: 15px; line-height: 1.55; opacity: 0.78; }
+.projectImage {
+  position: absolute;
+  z-index: 0;
+  left: 90px;
+  right: 0;
+  bottom: -50px;
+  width: 100%;
+  height: 466px;
+  overflow: hidden;
+  border-radius: 8px 8px 0 0;
+  background: transparent;
+}
+.projectImage img {
+  object-fit: cover;
+  object-position: top center;
+  opacity: 1;
+}
+
+.projects.isVisible .saleImage img {
+	animation: sale-image-in 1.8s 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.projects.isVisible .billingImage img {
+	animation: billing-image-in 1.8s 1.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes projects-section-in {
+	from { opacity: 0; }
+	to { opacity: 1; }
+}
+
+@keyframes project-card-in {
+	from { opacity: 0; transform: translateY(26px) scale(0.98); }
+	to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes sale-image-in {
+	from { opacity: 0; transform: translateX(90px) scale(1.08); }
+	to { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+@keyframes billing-image-in {
+	from { opacity: 0; transform: translateY(100px) rotate(2deg) scale(1.04); }
+	to { opacity: 1; transform: translateY(0) rotate(0) scale(1); }
+}
+
+@keyframes sale-image-in-delayed {
+	from { opacity: 0; transform: translateX(90px) scale(1.08); }
+	to { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+@media (max-width: 800px) {
+	.projects { padding: 48px 18px 64px; }
+	.projectGrid { grid-template-columns: 1fr; }
+	.projectCard.light { height: 236px; }
+	.projectCard.dark { height: 560px; }
+	.projectImage { height: 350px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.projects,
+	.projectCard {
+		animation: none;
+		transition: none;
+		opacity: 1;
+		transform: none;
+	}
+
+	.projectImage img {
+		animation: none !important;
+		opacity: 1;
+		transform: none;
+	}
+}

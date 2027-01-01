@@ -1,45 +1,65 @@
+"use client";
+import { useEffect, useRef, useState } from "react";
 import { getServiceIcon } from "@/app/lib/serviceIcons";
 
-async function getData() {
-  try {
-    let officeData = await fetch(`${process.env.BACKLINK}/public/officeData`, {
-      headers: { "x-api-key": process.env.API_KEY, "office-id": process.env.OFFICE },
-      next: { revalidate: 3000 },
-    });
-    officeData = await officeData.json();
-    const isActive = officeData.data?.enabled_services?.includes("service");
-    if (!isActive) return;
-
-    const res = await fetch(`${process.env.BACKLINK}/public/service`, {
-      headers: { "x-api-key": process.env.API_KEY, "office-id": process.env.OFFICE },
-      cache: "no-store",
-    });
-    if (!res.ok) return null;
-    return res.json();
-  } catch (error) {
-    console.error("Error:", error.message);
-    return null;
-  }
-}
+const SERVICES = [
+  {
+    name: "Solar Setup",
+    description: "Complete solar energy solutions including design, installation, and maintenance for residential and commercial properties. Reduce energy costs with clean, renewable power.",
+    logo: "solar",
+  },
+  {
+    name: "SWM Solutions",
+    description: "Smart Waste Management systems with IoT-enabled bins, route optimization, and real-time monitoring. Modernize waste collection for municipalities and enterprises.",
+    logo: "swm",
+  },
+  {
+    name: "Thermal Printer",
+    description: "Bluetooth thermal printers for receipts, labels, and tickets. Compact, reliable, and compatible with POS systems. Ideal for retail, logistics, and field services.",
+    logo: "thermal",
+  },
+  {
+    name: "E-Cart Services",
+    description: "Full-featured e-commerce platforms with product catalogs, secure checkout, inventory management, and order tracking. Launch your online store quickly.",
+    logo: "ecart",
+  },
+  {
+    name: "Sanitary Vending Machine",
+    description: "Automated sanitary napkin vending machines with digital payment, inventory tracking, and remote monitoring. Promoting hygiene accessibility in schools, offices, and public spaces.",
+    logo: "sanitary",
+  },
+];
 
 const ACCENT_COLORS = [
-  { bg: "#eff6ff", icon: "#1e50c8", border: "#dbeafe" },
-  { bg: "#fff7ed", icon: "#f97316", border: "#fed7aa" },
-  { bg: "#f0f9ff", icon: "#0284c7", border: "#bae6fd" },
   { bg: "#fff7ed", icon: "#ea580c", border: "#fed7aa" },
+  { bg: "#f0f9ff", icon: "#0284c7", border: "#bae6fd" },
+  { bg: "#fff7ed", icon: "#f97316", border: "#fed7aa" },
   { bg: "#eff6ff", icon: "#2563eb", border: "#dbeafe" },
   { bg: "#fefce8", icon: "#ca8a04", border: "#fef08a" },
 ];
 
-export default async function ServiceGrid() {
-  let data = await getData();
-  if (!data || data.data?.length === 0) return null;
-  data = data?.data;
+export default function ServiceGrid() {
+  const sectionRef = useRef(null);
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.1, rootMargin: "0px 0px -50px 0px" }
+    );
+
+    if (sectionRef.current) observer.observe(sectionRef.current);
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <>
       <style>{`
-        /* ... same CSS as before, unchanged ... */
         #services {
           background: linear-gradient(135deg, #fff7ed 0%, #f0f4ff 100%);
           padding: 80px 0;
@@ -99,11 +119,13 @@ export default async function ServiceGrid() {
           padding: 28px 24px;
           border: 1.5px solid #e2e8f0;
           box-shadow: 0 4px 14px rgba(30,80,200,0.06);
-          transition: transform 0.3s ease, box-shadow 0.3s ease;
+          transition: transform 0.4s ease, box-shadow 0.4s ease;
           position: relative;
           overflow: hidden;
           text-decoration: none;
           display: block;
+          opacity: 0;
+          transform: translateY(30px);
         }
         .svc-card::before {
           content: '';
@@ -113,8 +135,8 @@ export default async function ServiceGrid() {
           background: linear-gradient(90deg, #1e50c8, #f97316);
         }
         .svc-card:hover {
-          transform: translateY(-6px);
-          box-shadow: 0 18px 40px rgba(30,80,200,0.13);
+          transform: translateY(-8px);
+          box-shadow: 0 20px 40px rgba(30,80,200,0.15);
         }
         .svc-icon-wrap {
           width: 56px; height: 56px;
@@ -125,7 +147,7 @@ export default async function ServiceGrid() {
           font-size: 22px;
           margin-bottom: 18px;
           border: 1.5px solid;
-          transition: transform 0.3s ease;
+          transition: transform 0.4s ease;
         }
         .svc-card:hover .svc-icon-wrap {
           transform: scale(1.1) rotate(-4deg);
@@ -151,15 +173,68 @@ export default async function ServiceGrid() {
           font-size: 13px;
           font-weight: 700;
           color: #1e50c8;
-          transition: gap 0.2s ease;
+          transition: gap 0.3s ease;
         }
         .svc-card:hover .svc-card-arrow {
           gap: 8px;
           color: #f97316;
         }
+
+        /* Scroll animations */
+        #services .svc-badge,
+        #services .svc-title,
+        #services .svc-divider {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        #services.visible .svc-badge {
+          animation: svc-heading-in 1s 0.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        #services.visible .svc-title {
+          animation: svc-heading-in 1s 0.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        #services.visible .svc-divider {
+          animation: svc-divider-in 1s 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        #services .svc-card {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        #services.visible .svc-card {
+          animation: svc-card-in 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        #services.visible .svc-card:nth-child(1) { animation-delay: 0.4s; }
+        #services.visible .svc-card:nth-child(2) { animation-delay: 0.55s; }
+        #services.visible .svc-card:nth-child(3) { animation-delay: 0.7s; }
+        #services.visible .svc-card:nth-child(4) { animation-delay: 0.85s; }
+        #services.visible .svc-card:nth-child(5) { animation-delay: 1s; }
+
+        @keyframes svc-heading-in {
+          from { opacity: 0; transform: translateY(20px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes svc-divider-in {
+          from { opacity: 0; transform: scaleX(0); }
+          to { opacity: 1; transform: scaleX(1); }
+        }
+        @keyframes svc-card-in {
+          from { opacity: 0; transform: translateY(30px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          #services .svc-badge,
+          #services .svc-title,
+          #services .svc-divider,
+          #services .svc-card {
+            animation: none !important;
+            opacity: 1 !important;
+            transform: none !important;
+          }
+        }
       `}</style>
 
-      <section id="services">
+      <section ref={sectionRef} id="services" className={isVisible ? "visible" : ""}>
         <div style={{ textAlign: "center" }}>
           <div style={{ display: "flex", justifyContent: "center" }}>
             <div className="svc-badge">What We Do</div>
@@ -169,11 +244,11 @@ export default async function ServiceGrid() {
         </div>
 
         <div className="svc-grid">
-          {data?.map((item, index) => {
+          {SERVICES.map((item, index) => {
             const accent = ACCENT_COLORS[index % ACCENT_COLORS.length];
             const IconComp = getServiceIcon(item.logo);
             return (
-              <div key={index} className="svc-card" style={{ color: "inherit" }}>
+              <div key={item.name} className="svc-card" style={{ color: "inherit" }}>
                 <div
                   className="svc-icon-wrap"
                   style={{
